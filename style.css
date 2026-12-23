@@ -1,0 +1,448 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: #eee5d5;
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* صفحه ورود */
+
+.intro {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #292015 0%, #090909 70%);
+    padding: 25px;
+}
+
+.intro-content {
+    animation: appear 1.8s ease;
+}
+
+.english {
+    color: #c5a46b;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.gold-line {
+    width: 70px;
+    height: 1px;
+    background: #c5a46b;
+    margin: 25px auto;
+}
+
+.intro h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #e5c78e;
+    margin: 15px 0;
+}
+
+.intro h2 {
+    font-weight: 300;
+    font-size: 25px;
+}
+
+.intro-text {
+    line-height: 2.4;
+    margin: 30px 0;
+    color: #c5bcae;
+}
+
+.enter-btn {
+    background: transparent;
+    border: 1px solid #c5a46b;
+    color: #e5c78e;
+    padding: 14px 35px;
+    cursor: pointer;
+    transition: .4s;
+    font-size: 15px;
+}
+
+.enter-btn:hover {
+    background: #c5a46b;
+    color: #090909;
+}
+
+.enter-btn span {
+    margin-right: 10px;
+}
+
+/* هدر */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    border-bottom: 1px solid #302719;
+    color: #c5a46b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* بخش‌های عمومی */
+
+.section {
+    max-width: 1050px;
+    margin: auto;
+    padding: 100px 25px;
+    text-align: center;
+}
+
+.gold {
+    color: #c5a46b;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #e6d3ad;
+}
+
+.description {
+    color: #999;
+    margin-bottom: 40px;
+}
+
+.welcome {
+    padding-top: 130px;
+    padding-bottom: 130px;
+    line-height: 2.5;
+}
+
+.welcome h1 {
+    color: #e5c78e;
+    font-size: clamp(25px, 5vw, 42px);
+    margin: 15px 0;
+}
+
+.welcome p:last-of-type {
+    color: #b8afa1;
+}
+
+.ornament {
+    color: #c5a46b;
+    margin-top: 40px;
+    letter-spacing: 10px;
+}
+
+/* آلبوم */
+
+.album {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.photo-card {
+    background: #15130f;
+    border: 1px solid #40331f;
+    padding: 12px;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.photo-card:hover {
+    transform: translateY(-10px);
+    border-color: #c5a46b;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-card p {
+    padding: 18px 5px;
+    color: #d7c39e;
+}
+
+/* نمایش عکس */
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.photo-viewer.active {
+    display: flex;
+}
+
+.photo-viewer img {
+    max-width: 95%;
+    max-height: 85vh;
+    border: 1px solid #c5a46b;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+/* کارت‌ها */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #1d1912, #0d0d0d);
+    border: 1px solid #443720;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #c5a46b;
+}
+
+.card span {
+    color: #c5a46b;
+    font-size: 28px;
+}
+
+.card h3 {
+    color: #e5c78e;
+    margin: 15px 0;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* نامه */
+
+.envelope {
+    display: inline-block;
+    background: #17130e;
+    border: 1px solid #a98a53;
+    padding: 30px 55px;
+    cursor: pointer;
+    color: #e5c78e;
+    transition: .4s;
+    margin: 30px 0;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+    background: #292015;
+}
+
+.envelope-icon {
+    font-size: 50px;
+}
+
+.envelope p {
+    font-size: 20px;
+    margin: 10px;
+}
+
+.envelope small,
+.gift small {
+    color: #aaa;
+}
+
+.letter {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 40px;
+    background: #17140f;
+    border: 1px solid #8e7448;
+    text-align: right;
+    animation: appear 1s ease;
+}
+
+.letter h3 {
+    color: #e5c78e;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    line-height: 2.5;
+    color: #d1c5b1;
+}
+
+.letter-sign {
+    text-align: left;
+    color: #d5b879;
+    margin-top: 25px;
+}
+
+/* قول */
+
+.promise-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #80673e;
+    background: linear-gradient(135deg, #1e1911, #0d0d0d);
+    line-height: 2.5;
+    color: #d9c9ad;
+}
+
+/* سورپرایز */
+
+.gift {
+    display: inline-block;
+    padding: 35px 50px;
+    background: #17130e;
+    border: 1px solid #a98a53;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gift:hover {
+    transform: scale(1.05);
+}
+
+.gift-icon {
+    font-size: 55px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.gift p {
+    margin-bottom: 12px;
+    color: #e5c78e;
+}
+
+.surprise-message {
+    margin-top: 45px;
+    animation: appear 1.2s ease;
+}
+
+.surprise-message h1 {
+    color: #e5c78e;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.surprise-message p {
+    line-height: 2.5;
+    color: #d9c9ad;
+}
+
+.surprise-message h3 {
+    color: #d5b879;
+    margin-top: 25px;
+}
+
+/* پایان */
+
+footer {
+    text-align: center;
+    padding: 70px 20px;
+    border-top: 1px solid #352b1d;
+    color: #b8aa91;
+    line-height: 2.5;
+}
+
+.footer-heart {
+    font-size: 30px;
+    margin: 15px;
+}
+
+.signature {
+    color: #d9b979;
+    margin-top: 35px;
+    font-size: 19px;
+}
+
+.signature span {
+    display: block;
+    font-size: 25px;
+}
+
+/* موسیقی */
+
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #1d1912;
+    border: 1px solid #c5a46b;
+    color: #e5c78e;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 50;
+}
+
+/* انیمیشن */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* موبایل */
+
+@media(max-width:600px) {
+
+    .section {
+        padding: 75px 18px;
+    }
+
+    .section h2 {
+        font-size: 24px;
+    }
+
+    .photo-card img {
+        height: 230px;
+    }
+
+    .letter {
+        padding: 25px;
+    }
+
+    .promise-box {
+        padding: 25px;
+    }
+
+}
